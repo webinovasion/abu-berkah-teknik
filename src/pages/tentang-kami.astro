@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import AboutSection from '@/components/sections/AboutSection.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import VisiMisiSection from '@/components/sections/VisiMisiSection.astro';
+---
+
+<BaseLayout
+  title="Tentang CV Abu Berkah Teknik | Engineering Contractor"
+  description="CV Abu Berkah Teknik adalah kontraktor engineering berpengalaman 10+ tahun di bidang HVAC, mekanikal, elektrikal, dan maintenance area Jabodetabek."
+  canonical="https://abuberkahteknik.com/tentang-kami/"
+  ogImage="https://abuberkahteknik.com/assets/images/og-default.jpg"
+>
+  <HeroSection
+    eyebrow="Tentang Kami"
+    title="Solusi Mekanikal & Elektrikal untuk"
+    highlight="Industri Modern"
+    description="CV Abu Berkah Teknik bergerak di bidang mekanikal, elektrikal, HVAC, maintenance, dan pengadaan barang teknik untuk kebutuhan industri, retail, dan bangunan komersial dengan standar pengerjaan profesional."
+    imageSrc="/assets/images/about/About-Section.webp"
+    imageAlt="Tim teknisi CV Abu Berkah Teknik"
+  />
+
+  <AboutSection
+    eyebrow="Tentang Kami"
+    heading="Engineering Solution untuk Kebutuhan Industri Modern"
+    description="CV Abu Berkah Teknik bergerak di bidang mekanikal, elektrikal, HVAC, dan pengadaan barang teknik. Didukung oleh tim profesional berpengalaman dan peralatan modern, kami hadir untuk memberikan solusi engineering yang handal bagi sektor industri, komersial, dan retail di area Jabodetabek."
+    imageSrc="/assets/images/about/About-Section.webp"
+    imageAlt="Tim teknisi CV Abu Berkah Teknik"
+    benefits={[
+      {
+        icon: 'fa-shield-halved',
+        title: 'Berpengalaman & Bersertifikat',
+        description: 'Lebih dari 10 tahun pengalaman dengan tim teknisi bersertifikat K3 dan berlisensi resmi.',
+      },
+      {
+        icon: 'fa-clock',
+        title: 'Tepat Waktu & Responsif',
+        description: 'Komitmen penyelesaian proyek sesuai jadwal dengan tim yang siap konsultasi teknis kapan pun.',
+      },
+      {
+        icon: 'fa-award',
+        title: 'Standar Profesional',
+        description: 'Setiap proyek dikerjakan sesuai standar nasional dengan garansi purna jual.',
+      },
+    ]}
+    ctaLabel="Tentang Kami"
+    ctaHref="/tentang-kami/"
+  />
+
+  <VisiMisiSection
+    heading="Komitmen terhadap Kualitas dan Profesionalisme"
+    visiTitle="Visi Kami"
+    visiDescription="Menjadi perusahaan jasa mekanikal, elektrikal, dan pengadaan barang yang terpercaya, amanah, serta mampu memberikan solusi terbaik untuk kebutuhan instalasi dan maintenance di Indonesia."
+    misiTitle="Misi Kami"
+    misiItems={[
+      {
+        title: 'Pelayanan Terbaik',
+        description: 'Memberikan pelayanan terbaik dengan performa yang tanggap dan cepat dalam setiap pelaksanaan pekerjaan.',
+      },
+      {
+        title: 'Kompetensi Tim',
+        description: 'Meningkatkan kompetensi tim dan mengembangkan sumber daya manusia secara berkelanjutan.',
+      },
+      {
+        title: 'Peralatan Berkualitas',
+        description: 'Menggunakan peralatan berkualitas tinggi dengan biaya terjangkau untuk hasil yang optimal.',
+      },
+      {
+        title: 'Hubungan Kerja',
+        description: 'Menjaga hubungan kerja sama yang baik dengan seluruh klien, mitra, dan karyawan.',
+      },
+    ]}
+  />
+
+  <ProcessSection
+    eyebrow="Keunggulan Kami"
+    heading="Standar Kerja Profesional untuk Setiap Proyek"
+    description="Kami berfokus pada kualitas pengerjaan, efisiensi sistem, dan ketepatan teknis untuk memastikan setiap proyek berjalan sesuai standar dan kebutuhan klien."
+    steps={[
+      {
+        number: '',
+        icon: 'fa-helmet-safety',
+        title: 'Tim Berpengalaman',
+        description: 'Tenaga kerja terlatih yang memahami standar instalasi, maintenance, dan engineering lapangan.',
+        color: 'orange',
+      },
+      {
+        number: '',
+        icon: 'fa-crosshairs',
+        title: 'Pengerjaan Presisi',
+        description: 'Fokus pada kualitas teknis dan detail pengerjaan untuk memastikan sistem berjalan optimal.',
+        color: 'orange',
+      },
+      {
+        number: '',
+        icon: 'fa-clock',
+        title: 'Respons Cepat',
+        description: 'Penanganan konsultasi dan kebutuhan proyek dengan komunikasi yang cepat dan terstruktur.',
+        color: 'orange',
+      },
+      {
+        number: '',
+        icon: 'fa-screwdriver-wrench',
+        title: 'Maintenance Support',
+        description: 'Dukungan perawatan berkala untuk menjaga performa sistem tetap optimal jangka panjang.',
+        color: 'orange',
+      },
+    ]}
+  />
+
+  <CTASection
+    eyebrow="Konsultasi & Diskusi Proyek"
+    title="Siap Mendukung Kebutuhan"
+    highlight="Mechanical & Electrical"
+    suffix="Proyek Anda"
+    description="Diskusikan kebutuhan instalasi, maintenance, HVAC, dan engineering support bersama tim kami untuk mendapatkan solusi yang efisien dan profesional."
+    ctaLabel="Konsultasi Sekarang"
+    ctaHref="https://wa.me/6287886601667"
+    secondaryLabel="Lihat Proyek"
+    secondaryHref="/proyek/"
+    trustItems={['Respons Cepat', 'Survey Lokasi', 'Tim Profesional']}
+  />
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ProjectListSection from '@/components/sections/ProjectListSection.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import projects from '@/data/projects.json';
+---
+
+<BaseLayout
+  title="Portofolio Proyek Engineering | CV Abu Berkah Teknik"
+  description="50+ proyek mekanikal dan elektrikal yang telah diselesaikan untuk sektor industri, retail, dan komersial di area Jabodetabek."
+  canonical="https://abuberkahteknik.com/proyek/"
+  ogImage="https://abuberkahteknik.com/assets/images/og-default.jpg"
+>
+  <HeroSection
+    eyebrow="Portofolio Proyek"
+    title="Pengalaman Proyek di Berbagai Sektor"
+    highlight="Mechanical & Electrical"
+    description="Dokumentasi proyek instalasi, HVAC, electrical, maintenance, dan engineering support yang telah kami tangani untuk industri, retail, dan bangunan komersial."
+    ctaLabel="Lihat Semua Proyek"
+    ctaHref="#project-list"
+    secondaryLabel="Konsultasi Proyek"
+    secondaryHref="https://wa.me/6287886601667"
+    imageSrc="/assets/images/projects/Project-1.webp"
+    imageAlt="Proyek Engineering Abu Berkah Teknik"
+  />
+
+  <ProjectListSection
+    heading="Proyek Berdasarkan Bidang Pekerjaan"
+    subheading="Berbagai proyek engineering yang kami tangani untuk sektor industri, retail, dan komersial."
+    projects={projects}
+    viewAllLabel="Lihat Semua Proyek"
+    viewAllHref="/proyek/"
+  />
+
+  <CTASection
+    eyebrow="Mulai Proyek Anda"
+    title="Butuh Solusi untuk Proyek Anda?"
+    highlight="Mechanical & Electrical"
+    description="Konsultasikan kebutuhan instalasi, maintenance, HVAC, atau engineering support bersama tim kami. Survey lokasi tersedia tanpa biaya."
+    ctaLabel="Konsultasi via WhatsApp"
+    ctaHref="https://wa.me/6287886601667"
+    secondaryLabel="Lihat Proyek Kami"
+    secondaryHref="/proyek/"
+    trustItems={['Respon cepat', 'Survey lokasi gratis', 'Tim bersertifikat']}
+  />
+</BaseLayout>

@@ -1,0 +1,76 @@
+---
+import ProjectCard from '../ui/ProjectCard.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  projects: Array<{
+    slug: string;
+    title: string;
+    category: string;
+    location?: string;
+    year?: string;
+    description: string;
+    image: string;
+    featured?: boolean;
+    scope?: string[];
+  }>;
+  viewAllLabel?: string;
+  viewAllHref?: string;
+}
+
+const {
+  eyebrow = 'Portofolio',
+  heading,
+  subheading,
+  projects,
+  viewAllLabel = 'Lihat Semua Proyek',
+  viewAllHref = '/proyek/',
+} = Astro.props;
+
+const featured = projects.find((p) => p.featured);
+const nonFeatured = projects.filter((p) => !p.featured).slice(0, 3);
+---
+
+<section id="portfolio" class="py-24 bg-surface-light">
+  <div class="container">
+    <div class="max-w-2xl mb-14">
+      <div class="inline-flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent-orange flex-shrink-0" aria-hidden="true"></span>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-orange">{eyebrow}</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary-dark leading-tight tracking-tight mb-4">
+        {heading}
+      </h2>
+      {subheading && (
+        <p class="text-[15px] text-neutral-500 leading-relaxed">{subheading}</p>
+      )}
+    </div>
+
+    <div id="portfolioGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5" aria-label="Daftar proyek">
+      {featured && (
+        <ProjectCard project={featured} />
+      )}
+      {nonFeatured.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+
+    <div
+      class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-10 pt-8 border-t border-neutral-200"
+    >
+      <div>
+        <p class="font-bold text-primary-dark mb-1">Ingin lihat semua proyek kami?</p>
+        <p class="text-sm text-neutral-500">50+ proyek telah diselesaikan di area Jabodetabek.</p>
+      </div>
+      <a
+        href={viewAllHref}
+        class="inline-flex items-center gap-2 px-5 py-3 bg-primary-dark text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity duration-200 whitespace-nowrap flex-shrink-0"
+      >
+        {viewAllLabel}
+        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,176 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ServicesSection from '@/components/sections/ServicesSection.astro';
+import ServicesUnggulanSection from '@/components/sections/ServicesUnggulanSection.astro';
+import SektorLayananSection from '@/components/sections/SektorLayananSection.astro';
+import ProcessSection from '@/components/sections/ProcessSection.astro';
+import FAQSection from '@/components/sections/FAQSection.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+---
+
+<BaseLayout
+  title="Layanan HVAC & Elektrikal | CV Abu Berkah Teknik"
+  description="Layanan instalasi HVAC, ducting, electrical, AC maintenance, plumbing, dan mechanical untuk gedung industri dan komersial di Jabodetabek."
+  canonical="https://abuberkahteknik.com/layanan/"
+  ogImage="https://abuberkahteknik.com/assets/images/og-default.jpg"
+>
+  <HeroSection
+    eyebrow="Layanan Kami"
+    title="Layanan untuk Kebutuhan Industri Modern"
+    highlight="Mechanical & Electrical"
+    description="Solusi engineering, instalasi, maintenance, dan technical support untuk sektor industri, retail, dan komersial dengan standar kerja profesional."
+    ctaLabel="Konsultasi Proyek"
+    ctaHref="https://wa.me/6287886601667"
+    secondaryLabel="Lihat Proyek"
+    secondaryHref="/proyek/"
+  />
+
+  <ServicesUnggulanSection
+    heading="Solusi Engineering untuk Berbagai Kebutuhan Proyek"
+    subheading="Layanan mechanical &amp; electrical dengan pendekatan kerja profesional, standar teknis terukur, dan dukungan maintenance untuk memastikan sistem berjalan optimal."
+    tags={['Fasilitas Industri', 'Gedung Komersial', 'Retail & Mall', 'Gedung Perkantoran']}
+    featuredTitle="HVAC System &amp; Ducting Installation"
+    featuredDescription="Instalasi sistem HVAC, ventilasi, dan ducting untuk bangunan industri, retail, dan komersial dengan fokus pada efisiensi distribusi udara dan performa sistem jangka panjang."
+    featuredIcon="fa-fan"
+    featuredTags={['Ducting', 'Ventilation', 'Cooling System', 'Maintenance']}
+    featuredHref="/layanan/"
+    featuredLabel="Layanan Utama"
+    cards={[
+      {
+        title: 'Electrical Installation',
+        description: 'Instalasi panel listrik, wiring, dan distribusi daya sesuai standar keamanan dan operasional industri.',
+        icon: 'fa-bolt',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'orange',
+      },
+      {
+        title: 'Maintenance Service',
+        description: 'Service dan preventive maintenance untuk menjaga performa sistem tetap stabil dan efisien.',
+        icon: 'fa-screwdriver-wrench',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'blue',
+        badge: 'Terpopuler',
+        badgeColor: 'orange',
+      },
+    ]}
+    ctaLabel="Konsultasi Sekarang"
+    ctaHref="https://wa.me/6287886601667"
+    ctaQuestion="Butuh layanan yang tidak tercantum?"
+  />
+
+  <ProcessSection
+    eyebrow="Proses Kerja"
+    heading="Proses Kerja yang Terstruktur dan Profesional"
+    description="Setiap proyek dikerjakan melalui tahapan yang terukur untuk memastikan kualitas pengerjaan, efisiensi sistem, dan ketepatan implementasi di lapangan."
+    steps={[
+      {
+        number: '01',
+        icon: 'fa-comments',
+        title: 'Konsultasi',
+        description: 'Diskusi kebutuhan proyek, survey lokasi, dan identifikasi sistem yang sesuai kebutuhan operasional.',
+        color: 'orange',
+      },
+      {
+        number: '02',
+        icon: 'fa-ruler-combined',
+        title: 'Perencanaan',
+        description: 'Penyusunan perencanaan teknis, spesifikasi material, dan workflow pengerjaan secara terstruktur.',
+        color: 'blue',
+      },
+      {
+        number: '03',
+        icon: 'fa-helmet-safety',
+        title: 'Instalasi',
+        description: 'Proses instalasi oleh tim profesional dengan standar keselamatan dan kualitas pengerjaan terbaik.',
+        color: 'orange',
+      },
+      {
+        number: '04',
+        icon: 'fa-screwdriver-wrench',
+        title: 'Pengujian & Maintenance',
+        description: 'Pengujian sistem dan dukungan maintenance untuk memastikan performa optimal jangka panjang.',
+        color: 'blue',
+      },
+    ]}
+    bannerTitle="Fokus pada Kualitas, Efisiensi, dan Ketepatan Teknis"
+    bannerDescription="Setiap tahapan proyek dilakukan secara sistematis untuk memastikan instalasi berjalan aman, efisien, dan sesuai kebutuhan operasional klien."
+    bannerCtaLabel="Konsultasi Proyek"
+    bannerCtaHref="https://wa.me/6287886601667"
+  />
+
+  <SektorLayananSection
+    heading="Solusi Engineering untuk Berbagai Sektor Industri"
+    description="Kami melayani berbagai kebutuhan mechanical &amp; electrical untuk sektor industri, komersial, retail, hingga fasilitas operasional modern dengan pendekatan kerja profesional."
+    ctaLabel="Diskusikan Proyek Anda"
+    ctaHref="https://wa.me/6287886601667"
+    sectors={[
+      {
+        title: 'Fasilitas Industri',
+        description: 'Solusi HVAC, electrical, dan maintenance untuk operasional pabrik dan fasilitas produksi.',
+        icon: 'fa-industry',
+        badge: 'Industri',
+        badgeColor: 'orange',
+        tags: ['Sistem HVAC', 'Panel Listrik'],
+      },
+      {
+        title: 'Gedung Komersial',
+        description: 'Instalasi dan maintenance sistem mekanikal &amp; elektrikal untuk gedung komersial modern.',
+        icon: 'fa-building',
+        badge: 'Komersial',
+        badgeColor: 'blue',
+        tags: ['Elektrikal', 'Ventilasi'],
+      },
+      {
+        title: 'Retail & Mall',
+        description: 'Sistem pendingin, ventilasi, dan electrical untuk kebutuhan retail dan outlet modern.',
+        icon: 'fa-store',
+        badge: 'Retail',
+        badgeColor: 'orange',
+        tags: ['Ducting', 'Sistem Pendingin'],
+      },
+      {
+        title: 'Gudang & Fasilitas',
+        description: 'Solusi mechanical dan electrical untuk gudang, fasilitas logistik, dan area operasional.',
+        icon: 'fa-warehouse',
+        badge: 'Operasional',
+        badgeColor: 'blue',
+        tags: ['Mekanikal', 'Maintenance'],
+      },
+    ]}
+  />
+
+  <FAQSection
+    eyebrow="Pertanyaan Umum"
+    heading="Pertanyaan yang Sering Ditanyakan"
+    description="Beberapa pertanyaan umum mengenai layanan mechanical & electrical, proses pengerjaan, maintenance, hingga konsultasi proyek bersama tim kami."
+    faqs={[
+      {
+        question: 'Apakah ABT melayani instalasi HVAC dan ducting?',
+        answer: 'Ya, kami melayani instalasi HVAC, ducting, ventilasi udara, hingga maintenance sistem pendingin untuk kebutuhan industri, retail, dan bangunan komersial.',
+      },
+      {
+        question: 'Area layanan mencakup wilayah mana saja?',
+        answer: 'Kami melayani area Jakarta, Bogor, Depok, Tangerang, Bekasi, dan wilayah sekitar sesuai kebutuhan proyek dan survey lapangan.',
+      },
+      {
+        question: 'Apakah tersedia layanan maintenance berkala?',
+        answer: 'Tersedia. Kami menyediakan maintenance berkala untuk sistem HVAC, electrical, dan mechanical agar performa tetap optimal dan meminimalisir kerusakan.',
+      },
+      {
+        question: 'Bagaimana proses konsultasi proyek berjalan?',
+        answer: 'Konsultasi dapat dilakukan melalui WhatsApp untuk diskusi awal, kemudian dilanjutkan dengan survey lokasi dan perencanaan teknis sesuai kebutuhan proyek.',
+      },
+      {
+        question: 'Apakah ada garansi setelah pengerjaan selesai?',
+        answer: 'Ya, setiap pekerjaan instalasi disertai garansi purna jual. Detail garansi disesuaikan dengan jenis dan lingkup pekerjaan yang disepakati bersama klien.',
+      },
+    ]}
+    ctaLabel="Hubungi Sekarang"
+    ctaHref="https://wa.me/6287886601667"
+    ctaHeading="Konsultasikan Kebutuhan Mechanical & Electrical Anda"
+    ctaDescription="Tim kami siap membantu memberikan solusi engineering yang sesuai dengan kebutuhan proyek Anda."
+  />
+</BaseLayout>

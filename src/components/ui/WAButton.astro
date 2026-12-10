@@ -1,0 +1,20 @@
+---
+interface Props {
+  label?: string;
+  icon?: string;
+  className?: string;
+}
+
+const { label = 'Kirim via WhatsApp', icon = 'Konsultasi Proyek', className = '' } = Astro.props;
+---
+
+<a
+  href="https://wa.me/6287886601667"
+  target="_blank"
+  rel="noopener noreferrer"
+  class={`inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accent-orange text-white font-semibold text-sm hover:opacity-90 transition-opacity duration-200 ${className}`}
+>
+  <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+  {label}
+  {icon && <span class="text-xs">{icon}</span>}
+</a>

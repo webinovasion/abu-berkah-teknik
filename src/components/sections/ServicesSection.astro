@@ -1,0 +1,128 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  featured?: {
+    title: string;
+    description: string;
+    icon: string;
+    tags: string[];
+    href: string;
+    label: string;
+  };
+  cards: Array<{
+    title: string;
+    description: string;
+    icon: string;
+    href: string;
+    label: string;
+    color?: 'orange' | 'blue';
+  }>;
+  ctaLabel?: string;
+  ctaHref?: string;
+  ctaQuestion?: string;
+}
+
+const {
+  eyebrow = 'Layanan Kami',
+  heading,
+  subheading,
+  featured,
+  cards,
+  ctaLabel = 'Konsultasi Sekarang',
+  ctaHref = 'https://wa.me/6287886601667',
+  ctaQuestion = 'Butuh layanan yang tidak tercantum?',
+} = Astro.props;
+
+const getColorClasses = (color: 'orange' | 'blue' | undefined) => {
+  if (color === 'blue') {
+    return { bg: 'bg-blue-50', text: 'text-accent-blue', border: 'border-blue-50' };
+  }
+  return { bg: 'bg-orange-50', text: 'text-accent-orange', border: 'border-orange-50' };
+};
+---
+
+<section id="services" class="py-24 bg-surface-light">
+  <div class="container">
+    <div class="max-w-2xl mb-14">
+      <div class="inline-flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent-orange flex-shrink-0" aria-hidden="true"></span>
+        <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-orange">{eyebrow}</span>
+      </div>
+      <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-primary-dark leading-tight tracking-tight mb-4">
+        {heading}
+      </h2>
+      {subheading && (
+        <p class="text-[15px] text-neutral-500 leading-relaxed">{subheading}</p>
+      )}
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {featured && (
+        <div class="md:col-span-2 bg-primary-dark rounded-2xl p-7 flex flex-col">
+          <span class="text-[10px] font-semibold uppercase tracking-[0.15em] text-accent-orange mb-4">
+            {featured.label || 'Layanan Utama'}
+          </span>
+          <div class="w-10 h-10 rounded-xl bg-accent-orange/15 flex items-center justify-center text-accent-orange text-lg mb-5 flex-shrink-0">
+            <i class={`fa-solid ${featured.icon}`} aria-hidden="true"></i>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3 leading-snug">{featured.title}</h3>
+          <p class="text-sm text-neutral-400 leading-relaxed flex-1">{featured.description}</p>
+          <div class="flex flex-wrap gap-1.5 mt-5">
+            {featured.tags.map((tag) => (
+              <span class="px-2.5 py-1 text-[11px] bg-white/[0.07] text-neutral-400 rounded-full">{tag}</span>
+            ))}
+          </div>
+          <a
+            href={featured.href}
+            class="inline-flex items-center gap-1.5 mt-5 text-[12.5px] font-semibold text-accent-orange"
+          >
+            Lihat detail layanan
+            <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </a>
+        </div>
+      )}
+
+      {cards.map((card) => {
+        const { bg, text, border } = getColorClasses(card.color);
+        return (
+          <div
+            class={`bg-white border border-neutral-200 rounded-2xl p-6 shadow-card flex flex-col hover:shadow-soft hover:border-neutral-300 transition-all duration-200`}
+          >
+            <div class={`w-10 h-10 rounded-xl ${bg} flex items-center justify-center ${text} text-lg mb-4 flex-shrink-0`}>
+              <i class={`fa-solid ${card.icon}`} aria-hidden="true"></i>
+            </div>
+            <h3 class="text-[15px] font-bold text-primary-dark mb-2">{card.title}</h3>
+            <p class="text-[13.5px] text-neutral-500 leading-relaxed flex-1">{card.description}</p>
+            <a
+              href={card.href}
+              class="inline-flex items-center gap-1.5 mt-4 text-[12.5px] font-semibold text-accent-blue"
+            >
+              {card.label}
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </a>
+          </div>
+        );
+      })}
+    </div>
+
+    <div
+      class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-12 pt-8 border-t border-neutral-200"
+    >
+      <div>
+        <p class="font-bold text-primary-dark mb-1">{ctaQuestion}</p>
+        <p class="text-sm text-neutral-500">Konsultasikan kebutuhan teknis Anda dengan tim kami.</p>
+      </div>
+      <a
+        href={ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 px-5 py-3 bg-primary-dark text-white text-sm font-semibold rounded-xl hover:opacity-90 transition-opacity duration-200 whitespace-nowrap flex-shrink-0"
+      >
+        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+        {ctaLabel}
+      </a>
+    </div>
+  </div>
+</section>

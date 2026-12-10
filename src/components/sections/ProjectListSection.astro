@@ -1,0 +1,230 @@
+---
+import ProjectCard from '@/components/ui/ProjectCard.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  subheading?: string;
+  projects: Array<{
+    slug: string;
+    title: string;
+    category: string;
+    location?: string;
+    year?: string;
+    description: string;
+    image: string;
+    featured?: boolean;
+    scope?: string[];
+  }>;
+  viewAllLabel?: string;
+  viewAllHref?: string;
+}
+
+const {
+  eyebrow = 'Kategori Proyek',
+  heading,
+  subheading,
+  projects,
+  viewAllLabel = 'Lihat Semua Proyek',
+  viewAllHref = '/proyek/',
+} = Astro.props;
+
+const featured = projects.find((p) => p.featured) ?? null;
+const nonFeatured = projects.filter((p) => !p.featured);
+---
+
+<section id="project-list" class="py-24 bg-surface-light overflow-hidden">
+  <div class="container">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+      <div class="max-w-xl">
+        <div class="inline-flex items-center gap-2 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-accent-orange flex-shrink-0" aria-hidden="true"></span>
+          <span class="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent-orange">{eyebrow}</span>
+        </div>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-primary-dark leading-tight tracking-tight mb-3">
+          {heading}
+        </h2>
+        {subheading && (
+          <p class="text-[15px] text-neutral-500 leading-relaxed">
+            {subheading}
+          </p>
+        )}
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="filterButtons">
+        <button
+          class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-primary-dark text-white border border-primary-dark"
+          data-filter="all"
+        >
+          Semua
+        </button>
+        <button
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300"
+          data-filter="HVAC"
+        >
+          HVAC
+        </button>
+        <button
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300"
+          data-filter="Electrical"
+        >
+          Electrical
+        </button>
+        <button
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300"
+          data-filter="Maintenance"
+        >
+          Maintenance
+        </button>
+        <button
+          class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-150 bg-white text-neutral-600 border border-neutral-200 hover:border-neutral-300"
+          data-filter="Mechanical"
+        >
+          Mechanical
+        </button>
+      </div>
+    </div>
+
+    <div id="featuredContainer" class="mb-5">
+      {featured && (
+        <ProjectCard project={featured} />
+      )}
+    </div>
+
+    <div id="projectGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {nonFeatured.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import projects from '@/data/projects.json';
+
+  function escapeHTML(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderFeatured(project) {
+    if (!project) return '';
+    return `
+      <div class="group relative rounded-2xl overflow-hidden min-h-[480px] sm:min-h-[540px] flex flex-col justify-end bg-primary-dark">
+        <img
+          src="${escapeHTML(project.image)}"
+          alt="${escapeHTML(project.title)}"
+          class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          loading="eager"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/10"></div>
+        <div class="relative z-10 p-6 sm:p-10">
+          <div class="flex flex-wrap gap-2 mb-4">
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-medium text-white">${escapeHTML(project.category)}</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 text-[11px] font-medium text-white">${escapeHTML(project.location)}</span>
+          </div>
+          <h3 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight tracking-tight mb-3 max-w-3xl">${escapeHTML(project.title)}</h3>
+          <p class="text-[14.5px] text-white/60 leading-relaxed max-w-2xl mb-6 hidden sm:block">${escapeHTML(project.description)}</p>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-4 text-sm text-white/60">
+              ${project.location ? `<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-location-dot text-accent-orange text-[11px]" aria-hidden="true"></i>${escapeHTML(project.location)}</span>` : ''}
+              ${project.year ? `<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-calendar text-accent-orange text-[11px]" aria-hidden="true"></i>${escapeHTML(project.year)}</span>` : ''}
+              ${project.category ? `<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-tag text-accent-orange text-[11px]" aria-hidden="true"></i>${escapeHTML(project.category)}</span>` : ''}
+            </div>
+            <a
+              href="/proyek/${escapeHTML(project.slug)}"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-orange text-white text-sm font-semibold hover:opacity-90 transition-opacity duration-200 whitespace-nowrap flex-shrink-0"
+            >
+              Lihat Detail Proyek
+              <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCard(project) {
+    return `
+      <a
+        href="/proyek/${escapeHTML(project.slug)}"
+        class="group flex flex-col bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:border-neutral-300 hover:-translate-y-1 hover:shadow-soft transition-all duration-200"
+        data-category="${escapeHTML(project.category)}"
+      >
+        <div class="relative h-52 overflow-hidden bg-neutral-100">
+          <img
+            src="${escapeHTML(project.image)}"
+            alt="${escapeHTML(project.title)}"
+            class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
+          />
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-primary-dark/65 text-[10px] font-semibold text-white">
+            ${escapeHTML(project.category)}
+          </span>
+        </div>
+        <div class="flex flex-col flex-1 p-5">
+          <h3 class="text-[15px] font-bold text-primary-dark mb-2 leading-snug">${escapeHTML(project.title)}</h3>
+          <p class="text-[13px] text-neutral-500 leading-relaxed flex-1">${escapeHTML(project.description)}</p>
+          <div class="flex flex-wrap items-center gap-1.5 mt-4 pt-3.5 border-t border-neutral-100 text-[11.5px] text-neutral-400">
+            ${project.location ? `<span class="inline-flex items-center gap-1"><i class="fa-solid fa-location-dot text-[10px] text-accent-orange" aria-hidden="true"></i>${escapeHTML(project.location)}</span>` : ''}
+            ${project.year ? `<span class="text-neutral-200">&middot;</span><span>${escapeHTML(project.year)}</span>` : ''}
+          </div>
+          <span class="inline-flex items-center gap-1.5 mt-4 text-[12.5px] font-semibold text-accent-blue">
+            Lihat Detail
+            <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+          </span>
+        </div>
+      </a>
+    `;
+  }
+
+  function renderEmpty() {
+    return `
+      <div class="col-span-full py-16 text-center">
+        <div class="w-12 h-12 rounded-xl bg-neutral-100 flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-folder-open text-neutral-300 text-lg" aria-hidden="true"></i>
+        </div>
+        <p class="text-sm text-neutral-400">Belum ada proyek di kategori ini.</p>
+      </div>
+    `;
+  }
+
+  function initFilter(allProjects) {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const grid = document.getElementById('projectGrid');
+    const featuredContainer = document.getElementById('featuredContainer');
+
+    if (!grid || !featuredContainer) return;
+
+    // Initial render
+    const featured = allProjects.find((p) => p.featured) ?? null;
+    const nonFeatured = allProjects.filter((p) => !p.featured);
+    featuredContainer.innerHTML = featured ? renderFeatured(featured) : '';
+    grid.innerHTML = nonFeatured.length > 0 ? nonFeatured.map(renderCard).join('') : renderEmpty();
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+
+        buttons.forEach((b) => {
+          b.classList.remove('bg-primary-dark', 'text-white', 'border-primary-dark');
+          b.classList.add('bg-white', 'text-neutral-600', 'border-neutral-200');
+        });
+        btn.classList.add('bg-primary-dark', 'text-white', 'border-primary-dark');
+        btn.classList.remove('bg-white', 'text-neutral-600', 'border-neutral-200');
+
+        const filtered = filter === 'all' ? allProjects : allProjects.filter((p) => p.category === filter);
+        const featured = filter === 'all' ? filtered.find((p) => p.featured) ?? null : null;
+        const nonFeatured = filter === 'all' ? filtered.filter((p) => !p.featured) : filtered;
+
+        featuredContainer.innerHTML = featured ? renderFeatured(featured) : '';
+        grid.innerHTML = nonFeatured.length > 0 ? nonFeatured.map(renderCard).join('') : renderEmpty();
+      });
+    });
+  }
+
+  initFilter(projects);
+</script>

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ServicesSection from '@/components/sections/ServicesSection.astro';
+import PortfolioSection from '@/components/sections/PortfolioSection.astro';
+import AboutSection from '@/components/sections/AboutSection.astro';
+import CTASection from '@/components/sections/CTASection.astro';
+import ContactSection from '@/components/sections/ContactSection.astro';
+import projects from '@/data/projects.json';
+---
+
+<BaseLayout
+  title="CV Abu Berkah Teknik | HVAC, Mekanikal & Elektrikal"
+  description="Jasa instalasi HVAC, mekanikal, elektrikal, plumbing, dan maintenance AC untuk industri, komersial, dan retail di Jabodetabek. Konsultasi gratis."
+  canonical="https://abuberkahteknik.com/"
+  ogImage="https://abuberkahteknik.com/assets/images/og-default.jpg"
+>
+  <HeroSection
+    eyebrow="Mechanical | Electrical | Civil"
+    title="Engineering Contractor untuk"
+    highlight="Proyek Industri"
+    suffix="dan Komersial"
+    description="CV Abu Berkah Teknik menyediakan solusi mekanikal, elektrikal, HVAC, dan konstruksi dengan standar pengerjaan profesional untuk kebutuhan industri, retail, dan bangunan komersial."
+    ctaLabel="Konsultasi Proyek"
+    ctaHref="https://wa.me/6287886601667"
+    secondaryLabel="Lihat Proyek"
+    secondaryHref="/proyek/"
+    imageSrc="/assets/images/hero/Hero-Section.webp"
+    stats={[
+      { value: '50+', label: 'Proyek Selesai' },
+      { value: '10+', label: 'Tahun Pengalaman' },
+      { value: 'Jabodetabek', label: 'Area Layanan' },
+    ]}
+  />
+
+  <ServicesSection
+    eyebrow="Layanan Kami"
+    heading="Layanan Engineering & Technical Solution"
+    subheading="Solusi mekanikal, elektrikal, HVAC, plumbing, dan pengadaan barang teknik untuk kebutuhan industri, komersial, dan bangunan modern."
+    featured={{
+      title: 'HVAC System & Ducting Installation',
+      description: 'Desain, instalasi, dan maintenance sistem HVAC untuk gedung industri, komersial, dan retail dengan standar engineering profesional dan garansi purna jual.',
+      icon: 'fa-fan',
+      tags: ['Ducting', 'Ventilation', 'Cooling System', 'Maintenance'],
+      href: '/layanan/',
+      label: 'Layanan Utama',
+    }}
+    cards={[
+      {
+        title: 'Electrical Installation',
+        description: 'Instalasi sistem kelistrikan industri dan komersial sesuai standar PLN dan K3.',
+        icon: 'fa-bolt',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'orange',
+      },
+      {
+        title: 'AC Maintenance',
+        description: 'Service dan perawatan AC berkala dengan teknisi berpengalaman dan suku cadang original.',
+        icon: 'fa-screwdriver-wrench',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'blue',
+      },
+      {
+        title: 'Mechanical Work',
+        description: 'Instalasi dan perbaikan sistem mekanikal bangunan industri dan komersial.',
+        icon: 'fa-gears',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'orange',
+      },
+      {
+        title: 'Plumbing System',
+        description: 'Instalasi sistem air bersih, air kotor, dan perpipaan sesuai standar bangunan.',
+        icon: 'fa-faucet-drip',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'blue',
+      },
+      {
+        title: 'Procurement',
+        description: 'Pengadaan material dan equipment teknik dari supplier terpercaya dengan harga kompetitif.',
+        icon: 'fa-boxes-stacked',
+        href: '/layanan/',
+        label: 'Pelajari',
+        color: 'orange',
+      },
+    ]}
+    ctaLabel="Konsultasi Sekarang"
+    ctaHref="https://wa.me/6287886601667"
+    ctaQuestion="Butuh layanan yang tidak tercantum?"
+  />
+
+  <PortfolioSection
+    eyebrow="Portofolio"
+    heading="Proyek yang Telah Kami Kerjakan"
+    subheading="Beberapa proyek mekanikal dan elektrikal yang telah kami selesaikan di sektor industri, komersial, dan retail."
+    projects={projects}
+    viewAllLabel="Lihat Semua Proyek"
+    viewAllHref="/proyek/"
+  />
+
+  <AboutSection
+    eyebrow="Tentang Kami"
+    heading="Engineering Solution untuk Kebutuhan Industri Modern"
+    description="CV Abu Berkah Teknik bergerak di bidang mekanikal, elektrikal, HVAC, dan pengadaan barang teknik. Didukung oleh tim profesional berpengalaman dan peralatan modern, kami hadir untuk memberikan solusi engineering yang handal bagi sektor industri, komersial, dan retail di area Jabodetabek."
+    imageSrc="/assets/images/about/About-Section.webp"
+    imageAlt="Tim teknisi CV Abu Berkah Teknik sedang mengerjakan proyek mekanikal"
+    benefits={[
+      {
+        icon: 'fa-shield-halved',
+        title: 'Berpengalaman & Bersertifikat',
+        description: 'Lebih dari 10 tahun pengalaman dengan tim teknisi bersertifikat K3 dan berlisensi resmi.',
+      },
+      {
+        icon: 'fa-clock',
+        title: 'Tepat Waktu & Responsif',
+        description: 'Komitmen penyelesaian proyek sesuai jadwal dengan tim yang siap konsultasi teknis kapan pun.',
+      },
+      {
+        icon: 'fa-award',
+        title: 'Standar Profesional',
+        description: 'Setiap proyek dikerjakan sesuai standar nasional dengan garansi purna jual.',
+      },
+    ]}
+    ctaLabel="Tentang Kami"
+    ctaHref="/tentang-kami/"
+  />
+
+  <CTASection
+    eyebrow="Hubungi Kami"
+    title="Siap Menangani Proyek"
+    highlight="Mechanical & Electrical"
+    description="Kami menyediakan layanan engineering untuk instalasi, maintenance, dan perbaikan sistem pada sektor industri, komersial, dan retail dengan standar kerja profesional."
+    ctaLabel="Konsultasi via WhatsApp"
+    ctaHref="https://wa.me/6287886601667"
+    secondaryLabel="Lihat Proyek Kami"
+    secondaryHref="/proyek/"
+    trustItems={['Respon cepat', 'Engineering profesional', 'Survey lokasi tersedia']}
+  />
+
+  <ContactSection
+    eyebrow="Kontak"
+    heading="Hubungi Tim Engineering Kami"
+    description="Diskusi proyek, konsultasi teknis, atau request survey - langsung hubungi kami melalui kontak berikut."
+  />
+</BaseLayout>

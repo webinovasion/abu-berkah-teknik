@@ -1,0 +1,53 @@
+---
+import BaseLayout from '@/components/layout/BaseLayout.astro';
+import HeroSection from '@/components/sections/HeroSection.astro';
+import ContactSection from '@/components/sections/ContactSection.astro';
+import FAQSection from '@/components/sections/FAQSection.astro';
+import GoogleMapsSection from '@/components/sections/GoogleMapsSection.astro';
+---
+
+<BaseLayout
+  title="Kontak & Konsultasi Proyek | CV Abu Berkah Teknik"
+  description="Hubungi CV Abu Berkah Teknik untuk konsultasi proyek HVAC, mekanikal, dan elektrikal. Survey lokasi gratis area Jabodetabek. Respon cepat via WhatsApp."
+  canonical="https://abuberkahteknik.com/kontak/"
+  ogImage="https://abuberkahteknik.com/assets/images/og-default.jpg"
+>
+  <HeroSection
+    eyebrow="Hubungi Kami"
+    title="Konsultasi & Diskusi"
+    highlight="Proyek Engineering"
+    suffix="Anda"
+    description="Tim kami siap membantu kebutuhan instalasi, maintenance, dan engineering support. Hubungi langsung atau isi form konsultasi di bawah."
+  />
+
+  <ContactSection
+    eyebrow="Kontak"
+    heading="Hubungi Tim Engineering Kami"
+    description="Diskusi proyek, konsultasi teknis, atau request survey - langsung hubungi kami melalui kontak berikut."
+  />
+
+  <GoogleMapsSection />
+
+  <FAQSection
+    eyebrow="Sebelum Menghubungi"
+    heading="Pertanyaan yang Sering Ditanyakan"
+    faqs={[
+      {
+        question: 'Berapa lama waktu respon setelah menghubungi?',
+        answer: 'Kami biasanya merespons dalam 1–3 jam di jam kerja (Senin–Sabtu). Di luar jam kerja, pesan tetap diterima dan akan dibalas keesokan harinya.',
+      },
+      {
+        question: 'Apakah survey lokasi dikenakan biaya?',
+        answer: 'Survey lokasi untuk proyek di area Jabodetabek tidak dikenakan biaya. Di luar area tersebut dapat dikonsultasikan terlebih dahulu.',
+      },
+      {
+        question: 'Bagaimana cara mendapatkan estimasi biaya?',
+        answer: 'Kirimkan detail kebutuhan proyek melalui form atau WhatsApp. Tim kami akan menghubungi untuk diskusi lebih lanjut dan penyusunan estimasi biaya.',
+      },
+    ]}
+    ctaLabel="Kirim Pesan via WhatsApp"
+    ctaHref="https://wa.me/6287886601667"
+    ctaHeading="Masih Ada Pertanyaan?"
+    ctaDescription="Tim kami siap membantu memberikan solusi engineering yang sesuai dengan kebutuhan proyek Anda."
+  />
+</BaseLayout>

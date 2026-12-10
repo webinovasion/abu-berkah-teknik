@@ -1,0 +1,106 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  highlight?: string;
+  suffix?: string;
+  description: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+  imageSrc?: string;
+  stats?: Array<{ value: string; label: string }>;
+  imageClass?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  highlight,
+  suffix,
+  description,
+  ctaLabel = 'Konsultasi Proyek',
+  ctaHref = 'https://wa.me/6287886601667',
+  secondaryLabel = 'Lihat Proyek',
+  secondaryHref = '/proyek/',
+  imageSrc,
+  stats,
+  imageClass = '',
+} = Astro.props;
+---
+
+<section
+  class="relative min-h-screen flex flex-col justify-end overflow-hidden bg-primary-dark"
+  aria-labelledby="hero-heading"
+>
+  {imageSrc && (
+    <img
+      src={imageSrc}
+      alt=""
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      sizes="100vw"
+      class="absolute inset-0 w-full h-full object-cover object-[center_30%] brightness-[0.45] saturate-[0.8]"
+    />
+  )}
+
+  <div class="absolute inset-0 bg-gradient-to-b from-primary-dark/30 via-primary-dark/20 to-primary-dark/95"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-primary-dark/70 via-primary-dark/30 to-transparent"></div>
+
+  <div class="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-36 pb-12">
+    {eyebrow && (
+      <div class="inline-flex items-center gap-2 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent-orange flex-shrink-0" aria-hidden="true"></span>
+        <span
+          class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-accent-orange leading-none"
+        >
+          {eyebrow}
+        </span>
+      </div>
+    )}
+
+    <h1 id="hero-heading" class="text-[28px] xs:text-3xl sm:text-4xl lg:text-[52px] font-extrabold leading-[1.1] tracking-tight text-white mb-4 max-w-2xl">
+      {title}
+      {highlight && <span class="text-accent-orange">{highlight}</span>}
+      {suffix && <span>{suffix}</span>}
+    </h1>
+
+    <p class="text-sm sm:text-[15px] leading-relaxed text-neutral-400 max-w-lg mb-7">
+      {description}
+    </p>
+
+    <div class="flex flex-col min-[360px]:flex-row flex-wrap gap-2.5 mb-10">
+      <a
+        href={ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-accent-orange text-white font-semibold text-sm hover:opacity-90 transition-opacity duration-200"
+      >
+        <i class="fa-brands fa-whatsapp text-base" aria-hidden="true"></i>
+        {ctaLabel}
+      </a>
+      <a
+        href={secondaryHref}
+        class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/[0.08] border border-white/[0.18] text-neutral-300 text-sm hover:bg-white/[0.12] hover:text-white transition-all duration-200"
+      >
+        {secondaryLabel}
+        <i class="fa-solid fa-arrow-right text-xs" aria-hidden="true"></i>
+      </a>
+    </div>
+
+    {stats && stats.length > 0 && (
+      <div class="grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
+        {stats.map((stat) => (
+          <div class="min-w-0">
+            <strong class="block text-xl sm:text-[26px] font-extrabold text-white leading-tight mb-1 truncate">
+              {stat.value}
+            </strong>
+            <span class="block text-[10px] sm:text-[11.5px] text-neutral-500 leading-tight">{stat.label}</span>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
