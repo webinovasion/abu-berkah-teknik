@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abuberkahteknik.com/sitemap.xml
+Sitemap: https://abuberkahteknik.com/sitemap-index.xml

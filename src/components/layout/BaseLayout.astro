@@ -11,7 +11,7 @@ interface Props {
   noindex?: boolean;
 }
 
-const { title, description, canonical, ogImage = '/assets/images/og-default.jpg', noindex = false } = Astro.props;
+const { title, description, canonical, ogImage = 'https://abuberkahteknik.com/assets/images/about/About-Section.webp', noindex = false } = Astro.props;
 
 const pageUrl = canonical || `https://abuberkahteknik.com${Astro.url.pathname}`;
 ---

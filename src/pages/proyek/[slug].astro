@@ -31,7 +31,7 @@ const scopeTagsHtml = Array.isArray(project.scope)
 <BaseLayout
   title={`${project.title} | Abu Berkah Teknik`}
   description={project.description}
-  canonical={`https://abuberkahteknik.com/proyek/${project.slug}`}
+  canonical={`https://abuberkahteknik.com/proyek/${project.slug}/`}
   ogImage={`https://abuberkahteknik.com${project.image}`}
 >
   <section class="bg-primary-dark pt-32 pb-24">
@@ -176,7 +176,7 @@ const scopeTagsHtml = Array.isArray(project.scope)
           "@type": "ListItem",
           "position": 3,
           "name": "${project.title}",
-          "item": "https://abuberkahteknik.com/proyek/${project.slug}"
+          "item": "https://abuberkahteknik.com/proyek/${project.slug}/"
         }
       ]
     }

@@ -135,7 +135,7 @@ const nonFeatured = projects.filter((p) => !p.featured);
               ${project.category ? `<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-tag text-accent-orange text-[11px]" aria-hidden="true"></i>${escapeHTML(project.category)}</span>` : ''}
             </div>
             <a
-              href="/proyek/${escapeHTML(project.slug)}"
+              href="/proyek/${escapeHTML(project.slug)}/"
               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-orange text-white text-sm font-semibold hover:opacity-90 transition-opacity duration-200 whitespace-nowrap flex-shrink-0"
             >
               Lihat Detail Proyek
@@ -150,7 +150,7 @@ const nonFeatured = projects.filter((p) => !p.featured);
   function renderCard(project) {
     return `
       <a
-        href="/proyek/${escapeHTML(project.slug)}"
+        href="/proyek/${escapeHTML(project.slug)}/"
         class="group flex flex-col bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:border-neutral-300 hover:-translate-y-1 hover:shadow-soft transition-all duration-200"
         data-category="${escapeHTML(project.category)}"
       >

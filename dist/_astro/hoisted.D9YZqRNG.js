@@ -21,7 +21,7 @@ import"./hoisted.CwSO6oAk.js";const k=[{id:1,slug:"sun-plaza-medan-project",titl
               ${e.category?`<span class="inline-flex items-center gap-1.5"><i class="fa-solid fa-tag text-accent-orange text-[11px]" aria-hidden="true"></i>${a(e.category)}</span>`:""}
             </div>
             <a
-              href="/proyek/${a(e.slug)}"
+              href="/proyek/${a(e.slug)}/"
               class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-orange text-white text-sm font-semibold hover:opacity-90 transition-opacity duration-200 whitespace-nowrap flex-shrink-0"
             >
               Lihat Detail Proyek
@@ -32,7 +32,7 @@ import"./hoisted.CwSO6oAk.js";const k=[{id:1,slug:"sun-plaza-medan-project",titl
       </div>
     `:""}function g(e){return`
       <a
-        href="/proyek/${a(e.slug)}"
+        href="/proyek/${a(e.slug)}/"
         class="group flex flex-col bg-white border border-neutral-200 rounded-2xl overflow-hidden hover:border-neutral-300 hover:-translate-y-1 hover:shadow-soft transition-all duration-200"
         data-category="${a(e.category)}"
       >

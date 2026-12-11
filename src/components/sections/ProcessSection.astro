@@ -56,18 +56,21 @@ const getColorClasses = (color: 'orange' | 'blue' | undefined) => {
       ></div>
 
       {steps.map((step, idx) => {
-        const { bg, text } = getColorClasses(step.color);
+        const { bg, text, border } = getColorClasses(step.color);
         const isFirst = idx === 0;
+        const hasNumber = Boolean(step.number && step.number.trim());
         return (
-          <div class="relative" key={step.number}>
+          <div class="relative">
             <div
-              class={`relative z-10 w-14 h-14 rounded-2xl ${isFirst ? 'bg-primary-dark text-white' : 'bg-surface-muted border border-neutral-200 text-primary-dark'} flex items-center justify-center text-lg font-extrabold mb-5 shadow-card`}
+              class={`relative z-10 w-14 h-14 rounded-2xl ${hasNumber ? (isFirst ? 'bg-primary-dark text-white' : 'bg-surface-muted border border-neutral-200 text-primary-dark') : `${bg} border ${border} ${text}`} flex items-center justify-center ${hasNumber ? 'text-lg font-extrabold' : ''} mb-5 shadow-card`}
             >
-              {step.number}
+              {hasNumber ? step.number : <i class={`fa-solid ${step.icon} text-lg`} aria-hidden="true"></i>}
             </div>
-            <div class={`w-9 h-9 rounded-xl ${bg} flex items-center justify-center ${text} mb-3 flex-shrink-0`}>
-              <i class={`fa-solid ${step.icon} text-sm`} aria-hidden="true"></i>
-            </div>
+            {hasNumber && (
+              <div class={`w-9 h-9 rounded-xl ${bg} flex items-center justify-center ${text} mb-3 flex-shrink-0`}>
+                <i class={`fa-solid ${step.icon} text-sm`} aria-hidden="true"></i>
+              </div>
+            )}
             <h3 class="text-[15px] font-bold text-primary-dark mb-2">{step.title}</h3>
             <p class="text-[13.5px] text-neutral-500 leading-relaxed">{step.description}</p>
           </div>
